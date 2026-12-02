@@ -1,5 +1,5 @@
 // Caches the app files so Penny Wise opens offline. Bump VERSION when you change any app file.
-const VERSION = "pennywise-v1";
+const VERSION = "pennywise-v2";
 const FILES = [
   "./",
   "index.html",
