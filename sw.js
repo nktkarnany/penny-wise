@@ -1,15 +1,15 @@
 // Caches the app files so Penny Wise opens offline. Bump VERSION when you change any app file.
-const VERSION = "pennywise-v2";
+const VERSION = "pennywise-v3";
 const FILES = [
   "./",
   "index.html",
   "style.css",
   "app.js",
   "manifest.webmanifest",
-  "icons/icon.svg",
-  "icons/icon-192.png",
-  "icons/icon-512.png",
-  "icons/apple-touch-icon.png"
+  "icons/icon-v2.svg",
+  "icons/icon-v2-192.png",
+  "icons/icon-v2-512.png",
+  "icons/apple-touch-icon-v2.png"
 ];
 
 self.addEventListener("install", (event) => {
