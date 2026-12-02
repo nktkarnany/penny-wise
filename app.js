@@ -69,7 +69,7 @@ function sumInr(list) {
 // ---------- Data ----------
 
 function freshData() {
-  return { expenses: [], rates: { ...SEED_RATES }, ratesDate: "2026-12-02", ratesSource: "seed", lastBackup: null };
+  return { expenses: [], rates: { ...SEED_RATES }, ratesDate: "2026-12-02", ratesSource: "seed", lastBackup: null, theme: "auto" };
 }
 
 function loadData() {
@@ -108,6 +108,28 @@ function categoryIndex() {
   }
   return index;
 }
+
+// ---------- Theme ----------
+
+const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+// "auto" follows the phone; "light" and "dark" are chosen in Settings
+function applyTheme() {
+  const dark = data.theme === "dark" || (data.theme === "auto" && darkQuery.matches);
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  document.querySelector('meta[name="theme-color"]').setAttribute("content", dark ? "#121513" : "#F7F5F0");
+}
+
+darkQuery.addEventListener("change", applyTheme);
+
+$("theme").onclick = (ev) => {
+  const btn = ev.target.closest("button");
+  if (!btn) return;
+  data.theme = btn.dataset.theme;
+  saveData();
+  applyTheme();
+  renderSettings();
+};
 
 // ---------- UI state ----------
 
@@ -510,6 +532,8 @@ $("open-settings").onclick = () => { renderSettings(); settings.showModal(); };
 $("settings-close").onclick = () => settings.close();
 
 function renderSettings() {
+  document.querySelectorAll("#theme button").forEach((b) => b.classList.toggle("on", b.dataset.theme === data.theme));
+
   $("rates").innerHTML = FOREIGN.map((c) => `
     <label class="rate"><span>${currencyLabel(c)}</span><span class="muted">1 =</span>
     <input data-cur="${c}" inputmode="decimal" value="₹${data.rates[c].toFixed(2)}" aria-label="${c} rate in rupees"></label>`).join("");
@@ -626,6 +650,7 @@ $("restore-file").onchange = async (ev) => {
 
 // ---------- Start ----------
 
+applyTheme();
 render();
 refreshRatesQuietly();
 

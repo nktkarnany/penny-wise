@@ -9,7 +9,26 @@
   --brand-ink: #0B5E57;
   --brand-tint: #E3F2F0;
   --danger: #B42318;
+  --border-soft: #DAD6CB;
+  --box-border: #8A8E88;
+  color-scheme: light;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+}
+
+/* Dark mode. app.js sets data-theme to "light" or "dark" (following the phone unless chosen in Settings). */
+:root[data-theme="dark"] {
+  --bg: #121513;
+  --card: #1C211E;
+  --ink: #F2F1EC;
+  --muted: #A3A8A2;
+  --line: #2A302C;
+  --border: #3A413C;
+  --border-soft: #333A35;
+  --box-border: #6B726D;
+  --brand-ink: #5FD4C8;
+  --brand-tint: #16322F;
+  --danger: #F97066;
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -26,7 +45,7 @@ button { cursor: pointer; }
   position: sticky; top: 0; background: var(--bg); z-index: 5; }
 .month-nav { display: flex; align-items: center; gap: 8px; }
 .month-nav h1 { flex: 1; margin: 0; text-align: center; font-size: 17px; font-weight: 600; }
-.round { width: 44px; height: 44px; border-radius: 22px; border: 1px solid #DAD6CB; background: var(--card);
+.round { width: 44px; height: 44px; border-radius: 22px; border: 1px solid var(--border-soft); background: var(--card);
   font-size: 22px; line-height: 1; padding: 0; display: flex; align-items: center; justify-content: center; }
 .gear { font-size: 18px; margin-left: 4px; }
 
@@ -39,7 +58,7 @@ button { cursor: pointer; }
 .chips::-webkit-scrollbar { display: none; }
 .chip { flex: none; height: 36px; padding: 0 12px; border-radius: 18px; border: 1px solid var(--border);
   background: var(--card); font-size: 13px; font-weight: 600; white-space: nowrap; }
-.chip.on { background: var(--ink); color: #fff; border: 2px solid var(--ink); }
+.chip.on { background: var(--ink); color: var(--bg); border: 2px solid var(--ink); }
 
 .select-bar { display: flex; align-items: center; justify-content: space-between; padding: 0 4px; height: 44px; font-size: 15px; font-weight: 600; }
 
@@ -58,7 +77,7 @@ main { flex: 1; padding: 8px 20px 140px; }
 .row .amt { text-align: right; display: flex; flex-direction: column; gap: 2px; align-items: flex-end; }
 .row .amt strong { font-size: 16px; }
 .row .amt span { font-size: 12px; color: var(--muted); }
-.box { flex: none; width: 24px; height: 24px; border-radius: 12px; border: 2px solid #8A8E88; background: #fff;
+.box { flex: none; width: 24px; height: 24px; border-radius: 12px; border: 2px solid var(--box-border); background: var(--card);
   display: flex; align-items: center; justify-content: center; color: #fff; font-size: 14px; font-weight: 700; }
 .row.sel .box { background: var(--brand); border-color: var(--brand); }
 .empty { text-align: center; color: var(--muted); margin-top: 48px; line-height: 1.5; }
@@ -77,13 +96,24 @@ main { flex: 1; padding: 8px 20px 140px; }
 .t-PERSONAL { background: #E6E6DA; color: #55553A; }
 .t-GIVING { background: #FBEFC4; color: #6B5300; }
 
+:root[data-theme="dark"] .t-FOOD { background: #4A2A1E; color: #FFC7AE; }
+:root[data-theme="dark"] .t-GROCERY { background: #263B22; color: #B5E3AB; }
+:root[data-theme="dark"] .t-TRANSPORT { background: #17383D; color: #A5E0E8; }
+:root[data-theme="dark"] .t-TRAVEL { background: #1F3350; color: #B0CDF3; }
+:root[data-theme="dark"] .t-BILLS { background: #4A3A16; color: #F2D08E; }
+:root[data-theme="dark"] .t-HEALTH { background: #4D2430; color: #F7B5C4; }
+:root[data-theme="dark"] .t-SHOPPING { background: #38294F; color: #D6C0F2; }
+:root[data-theme="dark"] .t-FUN { background: #4A2540; color: #F3B9E3; }
+:root[data-theme="dark"] .t-PERSONAL { background: #3A3A2C; color: #D8D8C0; }
+:root[data-theme="dark"] .t-GIVING { background: #4A4012; color: #F5E08A; }
+
 /* Bottom bar */
 .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; padding: 16px 20px calc(env(safe-area-inset-bottom) + 14px);
-  background: linear-gradient(to bottom, rgba(247,245,240,0), var(--bg) 30%); }
+  background: linear-gradient(to bottom, transparent, var(--bg) 30%); }
 .bar-row { max-width: 480px; margin: 0 auto; display: flex; gap: 12px; }
 .primary { height: 56px; padding: 0 20px; border-radius: 28px; border: 0; background: var(--brand); color: #fff;
   font-size: 16px; font-weight: 700; box-shadow: 0 6px 16px rgba(15, 61, 58, 0.25); }
-.primary:disabled { background: var(--border); color: #4A4E49; box-shadow: none; }
+.primary:disabled { background: var(--border); color: var(--muted); box-shadow: none; }
 .secondary { height: 56px; padding: 0 20px; border-radius: 28px; border: 1px solid var(--border); background: var(--card);
   font-size: 15px; font-weight: 600; }
 .grow { flex: 1; }
@@ -138,12 +168,15 @@ main { flex: 1; padding: 8px 20px 140px; }
 .rate:first-child { border-top: 0; }
 .rate span:first-child { flex: 1; font-weight: 600; }
 .rate input { width: 110px; height: 44px; border: 1px solid var(--border); border-radius: 12px; padding: 0 12px; text-align: right; font-weight: 600; background: var(--card); }
+.seg { display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: var(--card); border: 1px solid var(--border); }
+.seg button { flex: 1; height: 40px; border: 0; border-radius: 10px; background: transparent; font-size: 14px; font-weight: 600; color: var(--muted); }
+.seg button.on { background: var(--brand); color: #fff; }
 .two { display: flex; gap: 12px; }
 .two button { flex: 1; height: 48px; }
 
 /* Toast */
 #toast { position: fixed; left: 20px; right: 20px; bottom: calc(env(safe-area-inset-bottom) + 100px); max-width: 480px; margin: 0 auto;
-  background: var(--ink); color: #fff; padding: 14px 16px; border-radius: 14px; font-size: 14px; font-weight: 500; z-index: 50;
+  background: var(--ink); color: var(--bg); padding: 14px 16px; border-radius: 14px; font-size: 14px; font-weight: 500; z-index: 50;
   opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity 0.2s, transform 0.2s; }
 #toast.show { opacity: 1; transform: none; }
 dialog[open] ~ #toast { z-index: 100; }

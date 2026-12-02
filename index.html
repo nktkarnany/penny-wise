@@ -8,6 +8,15 @@
   <link rel="icon" href="icons/icon-v2.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon-v2.png">
   <meta name="theme-color" content="#F7F5F0">
+  <script>
+    // Set the theme before the page paints, so dark mode does not flash white
+    (function () {
+      var theme = "auto";
+      try { theme = (JSON.parse(localStorage.getItem("pennywise:v1")) || {}).theme || "auto"; } catch (e) {}
+      var dark = theme === "dark" || (theme === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+    })();
+  </script>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Penny Wise">
@@ -119,6 +128,15 @@
       <h2>Settings</h2>
       <button type="button" id="settings-close" class="link">Done</button>
     </div>
+
+    <section>
+      <h3>Appearance</h3>
+      <div id="theme" class="seg">
+        <button data-theme="auto">Auto</button>
+        <button data-theme="light">Light</button>
+        <button data-theme="dark">Dark</button>
+      </div>
+    </section>
 
     <section>
       <h3>Exchange rates</h3>
