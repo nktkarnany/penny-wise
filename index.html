@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Penny Wise</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#F7F5F0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Penny Wise">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="top">
+      <div class="month-nav">
+        <button id="prev" class="round" aria-label="Previous month">‹</button>
+        <h1 id="month-label"></h1>
+        <button id="next" class="round" aria-label="Next month">›</button>
+        <button id="open-settings" class="round gear" aria-label="Settings">⚙</button>
+      </div>
+
+      <div class="total-row">
+        <div>
+          <div id="total-label" class="muted small"></div>
+          <div id="total" class="total"></div>
+        </div>
+        <div id="count" class="muted"></div>
+      </div>
+
+      <div id="chips" class="chips"></div>
+
+      <div id="select-bar" class="select-bar" hidden>
+        <span id="selected-text"></span>
+        <button id="select-all" class="link"></button>
+      </div>
+    </header>
+
+    <main>
+      <div id="list"></div>
+      <p id="empty" class="empty" hidden>No expenses this month yet.<br>Tap New expense to add one.</p>
+    </main>
+
+    <footer class="bar">
+      <div id="bar-browse" class="bar-row">
+        <button id="start-select" class="secondary">Select &amp; copy</button>
+        <button id="new" class="primary grow">+ New expense</button>
+      </div>
+      <div id="bar-select" class="bar-row" hidden>
+        <button id="cancel-select" class="secondary">Cancel</button>
+        <button id="copy" class="primary grow"></button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Add / edit sheet -->
+  <dialog id="sheet" class="sheet">
+    <form id="form" autocomplete="off">
+      <div class="grabber"></div>
+      <div class="sheet-head">
+        <h2 id="sheet-title">New expense</h2>
+        <button type="button" id="sheet-cancel" class="link">Cancel</button>
+      </div>
+
+      <div class="amount-block">
+        <div class="amount-row">
+          <select id="currency" aria-label="Currency"></select>
+          <input id="amount" type="text" inputmode="decimal" placeholder="0" aria-label="Amount">
+        </div>
+        <div id="amount-hint" class="muted small"></div>
+        <div id="rate-hint" class="rate-hint" hidden>
+          <span id="converted"></span>
+          <button type="button" id="edit-rate" class="link small-link"></button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="category">Category</label>
+        <input id="category" type="text" placeholder="e.g. Milk" autocapitalize="words" enterkeyhint="done">
+        <div id="suggestions" class="suggestions" hidden></div>
+      </div>
+
+      <div class="field">
+        <div id="type-collapsed" class="type-collapsed" hidden>
+          <div class="type-current"><span class="label">Type</span><span id="type-pill" class="pill"></span></div>
+          <button type="button" id="type-change" class="link">Change</button>
+        </div>
+        <div id="type-picker" hidden>
+          <div class="label-row"><span class="label">Type</span><span id="type-note" class="muted small"></span></div>
+          <div id="type-chips" class="type-chips"></div>
+        </div>
+      </div>
+
+      <div class="date-note">
+        <label class="date-btn">
+          <span id="date-text"></span>
+          <input id="date" type="date" aria-label="Date">
+        </label>
+        <button type="button" id="add-note" class="link">+ Add note</button>
+      </div>
+      <input id="note" type="text" placeholder="Note (optional)" aria-label="Note" hidden>
+
+      <div class="sheet-actions">
+        <button type="submit" id="save" class="primary big">Save expense</button>
+        <button type="button" id="save-another" class="link">Save and add another</button>
+        <button type="button" id="delete" class="danger" hidden>Delete expense</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Settings sheet -->
+  <dialog id="settings" class="sheet">
+    <div class="grabber"></div>
+    <div class="sheet-head">
+      <h2>Settings</h2>
+      <button type="button" id="settings-close" class="link">Done</button>
+    </div>
+
+    <section>
+      <h3>Exchange rates</h3>
+      <p class="muted small">Used to show everything in ₹. Each expense keeps the rate it was saved with.</p>
+      <div id="rates" class="rates"></div>
+      <p id="rates-note" class="muted small"></p>
+      <button id="update-rates" class="secondary full">Update rates</button>
+    </section>
+
+    <section>
+      <h3>Copy and export</h3>
+      <button id="csv" class="secondary full">Download this month as CSV</button>
+    </section>
+
+    <section>
+      <h3>Backup</h3>
+      <p id="backup-note" class="muted small"></p>
+      <div class="two">
+        <button id="backup" class="secondary">Download backup</button>
+        <button id="restore" class="secondary">Restore</button>
+      </div>
+      <input id="restore-file" type="file" accept="application/json,.json" hidden>
+    </section>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
